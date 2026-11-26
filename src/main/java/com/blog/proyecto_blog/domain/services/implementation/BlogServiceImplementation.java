@@ -22,6 +22,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import com.blog.proyecto_blog.domain.exceptions.InvalidSortPropertyException;
@@ -44,6 +45,7 @@ public class BlogServiceImplementation implements IBlogService {
     );
 
     @Override
+    @Transactional
     public BlogResponse createBlogService(BlogRequest request) {
         String email = SecurityContextHolder
                 .getContext()
@@ -69,6 +71,7 @@ public class BlogServiceImplementation implements IBlogService {
     }
 
     @Override
+    @Transactional
     public BlogResponse updateBlogService(Long id, BlogRequest request) {
         String email = SecurityContextHolder
                 .getContext()
@@ -117,6 +120,7 @@ public class BlogServiceImplementation implements IBlogService {
     }
 
     @Override
+    @Transactional
     public void deleteBlogService(Long id) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 

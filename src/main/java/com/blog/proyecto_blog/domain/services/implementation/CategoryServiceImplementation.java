@@ -9,6 +9,7 @@ import com.blog.proyecto_blog.infrastructure.database.entity.CategoryEntity;
 import com.blog.proyecto_blog.infrastructure.database.repositories.CategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -19,6 +20,7 @@ public class CategoryServiceImplementation implements ICategoryService {
     private final CategoryMapper categoryMapper;
 
     @Override
+    @Transactional
     public CategoryResponse createCategoryService(CategoryRequest request) {
         CategoryEntity entity = categoryMapper.toEntity(request);
         categoryRepository.save(entity);
@@ -26,6 +28,7 @@ public class CategoryServiceImplementation implements ICategoryService {
     }
 
     @Override
+    @Transactional
     public CategoryResponse updateCategoryService(Long id, CategoryRequest request) {
         CategoryEntity db = categoryRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Categoria", id));
@@ -54,6 +57,7 @@ public class CategoryServiceImplementation implements ICategoryService {
     }
 
     @Override
+    @Transactional
     public void deleteCategoryService(Long id) {
         CategoryEntity category = categoryRepository.findById(id)
                         .orElseThrow(() ->

@@ -19,6 +19,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.blog.proyecto_blog.domain.exceptions.EmailAlreadyInUseException;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Locale;
 
@@ -74,6 +75,7 @@ public class AuthServiceImplementacion implements IAuthService {
     }
 
     @Override
+    @Transactional
     public UserResponse createUserServices(RegisterUserRequest request) {
 
         String normalizedEmail = request.getEmail()

@@ -22,6 +22,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import java.util.List;
@@ -45,6 +46,7 @@ public class CommentServiceImplementation implements ICommentService {
     );
 
     @Override
+    @Transactional
     public CommentSimpleResponse createCommnetService(CommentRequest request) {
         String email = SecurityContextHolder
                 .getContext()
@@ -69,6 +71,7 @@ public class CommentServiceImplementation implements ICommentService {
     }
 
     @Override
+    @Transactional
     public CommentSimpleResponse updateCommentService(Long id, CommentUpdateRequest request) {
         String email = SecurityContextHolder
                 .getContext()
@@ -98,6 +101,7 @@ public class CommentServiceImplementation implements ICommentService {
     }
 
     @Override
+    @Transactional
     public void deleteCommentService(Long id) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String email = auth.getName();
