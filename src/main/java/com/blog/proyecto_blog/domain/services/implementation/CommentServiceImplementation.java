@@ -26,6 +26,9 @@ import org.springframework.util.StringUtils;
 
 import java.util.List;
 import java.util.stream.Collectors;
+import com.blog.proyecto_blog.domain.exceptions.InvalidSortPropertyException;
+
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -35,6 +38,11 @@ public class CommentServiceImplementation implements ICommentService {
     private final BlogRepository blogRepository;
     private final CommentMapper commentMapper;
     private final UserContentSanitizer userContentSanitizer;
+
+    private static final Set<String> ALLOWED_SORT_PROPERTIES = Set.of(
+            "createdAt",
+            "updatedAt"
+    );
 
     @Override
     public CommentSimpleResponse createCommnetService(CommentRequest request) {
@@ -129,6 +137,8 @@ public class CommentServiceImplementation implements ICommentService {
 
     @Override
     public Page<CommentSimpleResponse> getCommentsByIdBlogService(Long blogId, Pageable pageable) {
+        validateSortProperties(pageable);
+
         if (!blogRepository.existsById(blogId)){
             throw new ResourceNotFoundException("Blog", blogId);
         }
@@ -144,5 +154,13 @@ public class CommentServiceImplementation implements ICommentService {
         }
 
         return sanitized;
+    }
+
+    private void validateSortProperties(Pageable pageable) {
+        pageable.getSort().forEach(order -> {
+            if (!ALLOWED_SORT_PROPERTIES.contains(order.getProperty())) {
+                throw new InvalidSortPropertyException(order.getProperty());
+            }
+        });
     }
 }

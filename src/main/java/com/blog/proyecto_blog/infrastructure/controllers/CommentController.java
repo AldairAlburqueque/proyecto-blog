@@ -7,6 +7,7 @@ import com.blog.proyecto_blog.application.usescases.interfaces.ICommentInterface
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -14,7 +15,9 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/comments")
 @RequiredArgsConstructor
@@ -48,6 +51,7 @@ public class CommentController {
     @GetMapping("/blog/{blogId}")
     public ResponseEntity<Page<CommentSimpleResponse>> getCommentsByBlog(
             @PathVariable Long blogId,
+            @ParameterObject
             @PageableDefault(
                     size = 20,
                     sort = "createdAt",

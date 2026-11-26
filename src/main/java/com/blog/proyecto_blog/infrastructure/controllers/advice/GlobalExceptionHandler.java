@@ -4,6 +4,7 @@ import com.blog.proyecto_blog.domain.exceptions.*;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
@@ -132,6 +133,30 @@ public class GlobalExceptionHandler {
                 "Parámetro inválido",
                 "El parámetro '" + exception.getName()
                         + "' debe tener un formato válido"
+        );
+    }
+
+    @ExceptionHandler(InvalidSortPropertyException.class)
+    public ResponseEntity<ProblemDetail> handleInvalidSortProperty(
+            InvalidSortPropertyException exception
+    ) {
+        return problem(
+                HttpStatus.BAD_REQUEST,
+                "Campo de ordenamiento inválido",
+                exception.getMessage()
+        );
+    }
+
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ResponseEntity<ProblemDetail> handleOptimisticLocking(
+            OptimisticLockingFailureException  exception
+    ) {
+        log.warn("Conflicto de concurrencia al actualizar un recurso", exception);
+
+        return problem(
+                HttpStatus.CONFLICT,
+                "Conflicto de actualización",
+                "El recurso fue modificado por otra operación. Actualiza la información e inténtalo nuevamente"
         );
     }
 

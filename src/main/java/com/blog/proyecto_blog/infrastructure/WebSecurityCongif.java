@@ -20,6 +20,8 @@ import jakarta.servlet.DispatcherType;
 
 import java.util.Arrays;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.boot.actuate.autoconfigure.security.servlet.EndpointRequest;
+import org.springframework.security.web.context.SecurityContextHolderFilter;
 
 @EnableWebSecurity
 @Configuration
@@ -41,7 +43,10 @@ public class WebSecurityCongif {
                 .logout(AbstractHttpConfigurer::disable)
                 .headers(headers -> headers
                         .contentSecurityPolicy(csp -> csp.policyDirectives(
-                                "default-src 'none'; " +
+                                "default-src 'self'; " +
+                                        "script-src 'self'; " +
+                                        "style-src 'self' 'unsafe-inline'; " +
+                                        "img-src 'self' data:; " +
                                         "base-uri 'none'; " +
                                         "form-action 'none'; " +
                                         "frame-ancestors 'none'"
@@ -77,6 +82,10 @@ public class WebSecurityCongif {
                         // 1. PERMITIR TODAS LAS PETICIONES OPTIONS (CORS PREFLIGHT)
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
+                        //HEALT
+                        .requestMatchers(EndpointRequest.to("health")).permitAll()
+                        .requestMatchers(EndpointRequest.toAnyEndpoint()).hasRole("Admin")
+
                         // Endpoints públicos
                         .requestMatchers(HttpMethod.POST,
                                 "/auth/login",
@@ -101,7 +110,17 @@ public class WebSecurityCongif {
                                 .requestMatchers(HttpMethod.DELETE, "/category/delete/**")
                                 .hasRole("Admin")
 
+                        .requestMatchers(
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html"
+                        ).permitAll()
+
                         .anyRequest().authenticated()
+                )
+                .addFilterBefore(
+                        new RequestCorrelationFilter(),
+                        SecurityContextHolderFilter.class
                 )
                 .addFilterBefore(
                         new LoginRateLimitFilter(

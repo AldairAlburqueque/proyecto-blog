@@ -4,6 +4,7 @@ import com.blog.proyecto_blog.application.usescases.dto.request.CommentRequest;
 import com.blog.proyecto_blog.application.usescases.mappers.CommentMapper;
 import com.blog.proyecto_blog.domain.exceptions.InvalidContentException;
 import com.blog.proyecto_blog.domain.exceptions.InvalidCredentialsException;
+import com.blog.proyecto_blog.domain.exceptions.InvalidSortPropertyException;
 import com.blog.proyecto_blog.infrastructure.UserContentSanitizer;
 import com.blog.proyecto_blog.infrastructure.database.entity.BlogEntity;
 import com.blog.proyecto_blog.infrastructure.database.entity.CommentEntity;
@@ -17,6 +18,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -200,5 +203,24 @@ public class CommentServiceImplementationTest {
                 userContentSanitizer,
                 commentRepository
         );
+    }
+
+    @Test
+    void shouldRejectInvalidCommentSortBeforeQueryingRepositories() {
+        // Arrange
+        PageRequest pageable = PageRequest.of(
+                0,
+                10,
+                Sort.by("campoInventado")
+        );
+
+        // Act + Assert
+        assertThatThrownBy(() ->
+                commentService.getCommentsByIdBlogService(3L, pageable)
+        )
+                .isInstanceOf(InvalidSortPropertyException.class)
+                .hasMessage("No está permitido ordenar por el campo: campoInventado");
+
+        verifyNoInteractions(blogRepository, commentRepository);
     }
 }

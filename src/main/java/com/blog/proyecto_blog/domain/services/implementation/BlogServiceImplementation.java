@@ -24,6 +24,10 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import com.blog.proyecto_blog.domain.exceptions.InvalidSortPropertyException;
+
+import java.util.Set;
+
 @Service
 @RequiredArgsConstructor
 public class BlogServiceImplementation implements IBlogService {
@@ -32,6 +36,12 @@ public class BlogServiceImplementation implements IBlogService {
     private final CategoryRepository categoryRepository;
     private final BlogMapper blogMapper;
     private final UserContentSanitizer userContentSanitizer;
+
+    private static final Set<String> ALLOWED_SORT_PROPERTIES = Set.of(
+            "title",
+            "createdAt",
+            "updatedAt"
+    );
 
     @Override
     public BlogResponse createBlogService(BlogRequest request) {
@@ -100,6 +110,8 @@ public class BlogServiceImplementation implements IBlogService {
 
     @Override
     public Page<BlogSummaryResponse> getAllBlogsService(Pageable pageable) {
+        validateSortProperties(pageable);
+
         return blogRepository.findAll(pageable)
                 .map(blogMapper::toSummaryResponse);
     }
@@ -130,6 +142,8 @@ public class BlogServiceImplementation implements IBlogService {
 
     @Override
     public Page<BlogSummaryResponse> getBlogByCategoryService(Long categoryId, Pageable pageable) {
+        validateSortProperties(pageable);
+
         if (!categoryRepository.existsById(categoryId)) {
             throw new ResourceNotFoundException("Categoría", categoryId);
         }
@@ -140,6 +154,8 @@ public class BlogServiceImplementation implements IBlogService {
 
     @Override
     public Page<BlogSummaryResponse> getBlogByUserService( Pageable pageable) {
+        validateSortProperties(pageable);
+
         String email = SecurityContextHolder
                 .getContext()
                 .getAuthentication()
@@ -155,10 +171,10 @@ public class BlogServiceImplementation implements IBlogService {
 
     @Override
     public Page<BlogSummaryResponse> findByTitleContainingIgnoreCaseService(String title, Pageable pageable) {
+        validateSortProperties(pageable);
+
         return blogRepository.findByTitleContainingIgnoreCase(title, pageable)
-                //.stream()
                 .map(blogMapper::toSummaryResponse);
-                //.toList();
     }
 
     private String sanitizeMarkdown(String content) {
@@ -179,5 +195,13 @@ public class BlogServiceImplementation implements IBlogService {
         }
 
         return sanitized;
+    }
+
+    private void validateSortProperties(Pageable pageable) {
+        pageable.getSort().forEach(order -> {
+            if (!ALLOWED_SORT_PROPERTIES.contains(order.getProperty())) {
+                throw new InvalidSortPropertyException(order.getProperty());
+            }
+        });
     }
 }

@@ -27,6 +27,10 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import com.blog.proyecto_blog.domain.exceptions.InvalidSortPropertyException;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 @ExtendWith(MockitoExtension.class)
 public class BlogServiceImplementationTest {
@@ -119,5 +123,22 @@ public class BlogServiceImplementationTest {
 
         // Assert
         verify(blogRepository).delete(blog);
+    }
+
+    @Test
+    void shouldRejectInvalidSortPropertyBeforeQueryingRepository() {
+        // Arrange
+        PageRequest pageable = PageRequest.of(
+                0,
+                10,
+                Sort.by("campoInventado")
+        );
+
+        // Act + Assert
+        assertThatThrownBy(() -> blogService.getAllBlogsService(pageable))
+                .isInstanceOf(InvalidSortPropertyException.class)
+                .hasMessage("No está permitido ordenar por el campo: campoInventado");
+
+        verifyNoInteractions(blogRepository);
     }
 }
