@@ -28,11 +28,10 @@ public class CategoryController {
     @SecurityRequirement(name = "bearerAuth")
     @PutMapping("update/{id}")
     public ResponseEntity<CategoryResponse> updateUser(
-            @PathVariable String id,
+            @PathVariable Long id,
             @Valid @RequestBody CategoryRequest request
     ) {
-        Long idUser = Long.parseLong(id);
-        return ResponseEntity.ok(iCategoryInterface.updateCategory(idUser, request));
+        return ResponseEntity.ok(iCategoryInterface.updateCategory(id, request));
     }
 
     @GetMapping("/list")

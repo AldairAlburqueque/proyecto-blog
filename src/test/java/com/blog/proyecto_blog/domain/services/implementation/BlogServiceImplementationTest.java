@@ -8,6 +8,7 @@ import com.blog.proyecto_blog.infrastructure.database.entity.UserEntity;
 import com.blog.proyecto_blog.infrastructure.database.repositories.BlogRepository;
 import com.blog.proyecto_blog.infrastructure.database.repositories.CategoryRepository;
 import com.blog.proyecto_blog.infrastructure.database.repositories.UserRepository;
+import com.blog.proyecto_blog.domain.exceptions.InvalidCredentialsException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -139,6 +140,28 @@ public class BlogServiceImplementationTest {
                 .isInstanceOf(InvalidSortPropertyException.class)
                 .hasMessage("No está permitido ordenar por el campo: campoInventado");
 
+        verifyNoInteractions(blogRepository);
+    }
+
+    @Test
+    void shouldRejectRequestWhenAuthenticatedUserNoLongerExists() {
+        // Arrange
+        String email = "deleted-user@blog.com";
+
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(email, null)
+        );
+
+        when(userRepository.findByEmail(email))
+                .thenReturn(Optional.empty());
+
+        PageRequest pageable = PageRequest.of(0, 10);
+
+        // Act + Assert
+        assertThatThrownBy(() -> blogService.getBlogByUserService(pageable))
+                .isInstanceOf(InvalidCredentialsException.class);
+
+        // La consulta de blogs no debe ejecutarse.
         verifyNoInteractions(blogRepository);
     }
 }

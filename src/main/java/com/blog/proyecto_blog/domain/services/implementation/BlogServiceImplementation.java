@@ -166,7 +166,7 @@ public class BlogServiceImplementation implements IBlogService {
                 .getName();
 
         UserEntity user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Usuario no autenticado"));
+                .orElseThrow(InvalidCredentialsException::new);
 
         Page<BlogEntity> blogsPage = blogRepository.findByUser(user, pageable);
 
