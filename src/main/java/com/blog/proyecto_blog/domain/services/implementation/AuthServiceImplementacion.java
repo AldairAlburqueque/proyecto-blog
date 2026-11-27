@@ -57,11 +57,6 @@ public class AuthServiceImplementacion implements IAuthService {
         UserEntity user = userRepository.findByEmail(normalizedEmail)
                 .orElseThrow(InvalidCredentialsException::new);
 
-        //Verificamos contraseña si es correcta
-        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            throw new RuntimeException("Email o contraseña incorrecta");
-        }
-
         String token = jwtConfig.getJWTToken(user);
 
         return new LoginResponse(
