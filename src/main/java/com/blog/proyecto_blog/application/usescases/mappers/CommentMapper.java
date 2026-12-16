@@ -31,7 +31,6 @@ public class CommentMapper {
         CommentSimpleResponse response = new CommentSimpleResponse();
         response.setIdComment(entity.getIdComment());
         response.setComment(entity.getComment());
-        //response.setState(entity.getState().name());
         response.setBlogId(entity.getBlog().getIdBlog());
         response.setCreatedAt(entity.getCreatedAt());
         response.setUser(userMapper.toSimple(entity.getUser()));

@@ -30,48 +30,6 @@ public class UserServiceImplementation implements IUserService {
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
 
-//    @Override
-//    public UserResponse updateUserServices(Long id, UserRequest request) {
-//        Authentication authentication =
-//                SecurityContextHolder.getContext().getAuthentication();
-//
-//        UserEntity currentUser = userRepository
-//                .findByEmail(authentication.getName())
-//                .orElseThrow(() ->
-//                        new RuntimeException("Usuario no autenticado")
-//                );
-//
-//        UserEntity userToUpdate = userRepository.findById(id)
-//                .orElseThrow(() ->
-//                        new RuntimeException("Usuario no encontrado")
-//                );
-//
-//        boolean isOwner = currentUser.getIdUser()
-//                .equals(userToUpdate.getIdUser());
-//
-//
-//        if (!isOwner) {
-//            throw new AccessDeniedException(
-//                    "No tienes permiso para editar este usuario"
-//            );
-//        }
-//
-//        userToUpdate.setName(request.getName());
-//        userToUpdate.setEmail(request.getEmail());
-//        userToUpdate.setDescription(request.getDescription());
-//
-//        if (request.getPassword() != null
-//                && !request.getPassword().isBlank()) {
-//            userToUpdate.setPassword(
-//                    passwordEncoder.encode(request.getPassword())
-//            );
-//        }
-//
-//        UserEntity updated = userRepository.save(userToUpdate);
-//
-//        return userMapper.toResponse(updated);
-//    }
-
     @Override
     @Transactional
     public UserResponse updateOwnerProfileService(UpdateProfileRequest request) {

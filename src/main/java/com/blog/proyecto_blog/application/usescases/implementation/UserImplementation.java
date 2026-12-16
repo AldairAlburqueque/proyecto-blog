@@ -2,7 +2,6 @@ package com.blog.proyecto_blog.application.usescases.implementation;
 
 import com.blog.proyecto_blog.application.usescases.dto.request.ChangePasswordRequest;
 import com.blog.proyecto_blog.application.usescases.dto.request.UpdateProfileRequest;
-import com.blog.proyecto_blog.application.usescases.dto.request.UserRequest;
 import com.blog.proyecto_blog.application.usescases.dto.response.UserResponse;
 import com.blog.proyecto_blog.application.usescases.interfaces.IUserInterface;
 import com.blog.proyecto_blog.domain.services.interfaces.IUserService;

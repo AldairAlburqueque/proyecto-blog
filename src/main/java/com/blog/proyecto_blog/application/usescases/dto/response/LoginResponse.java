@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class LoginResponse {
-    //nuevo
+
     private Long idUser;
     private String token;
     private String email;

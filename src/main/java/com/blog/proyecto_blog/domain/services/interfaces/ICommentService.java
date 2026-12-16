@@ -13,7 +13,6 @@ public interface ICommentService {
     CommentSimpleResponse updateCommentService(Long id, CommentUpdateRequest request);//actualizado CommentRequest
     void deleteCommentService(Long id);
     List<CommentSimpleResponse> getAllCommentsService();
-//    List<CommentSimpleResponse> getCommentsByIdBlogService(Long blogId);
     Page<CommentSimpleResponse> getCommentsByIdBlogService(
             Long blogId,
             Pageable pageable
