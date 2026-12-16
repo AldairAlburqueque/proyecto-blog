@@ -16,7 +16,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
-
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 @RestController
 @RequestMapping("/blog")
@@ -44,10 +45,15 @@ public class BlogController {
 
     // DELETE
     @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "Eliminar un blog")
+    @ApiResponse(
+            responseCode = "204",
+            description = "Blog eliminado correctamente"
+    )
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<String> deleteBlog(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteBlog(@PathVariable Long id) {
         iBlogInterface.deleteBlog(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
 
