@@ -20,7 +20,7 @@ public class UserEntity {
     private String email;
     private String description;
     private String password;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "rolId")
     private RolEntity rol;
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)

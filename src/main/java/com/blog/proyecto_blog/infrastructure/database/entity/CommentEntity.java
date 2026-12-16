@@ -22,10 +22,10 @@ public class CommentEntity {
     private String comment;
     @Enumerated(EnumType.STRING)
     private State state;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "userId")
     private UserEntity user;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "blogId")
     private BlogEntity blog;
     @CreationTimestamp

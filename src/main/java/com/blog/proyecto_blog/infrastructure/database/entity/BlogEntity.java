@@ -29,10 +29,10 @@ public class BlogEntity {
     private String content;
     @Enumerated(EnumType.STRING)
     private State state;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idUser")
     private UserEntity user;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idCategory")
     private CategoryEntity category;
     @OneToMany(mappedBy = "blog", cascade = CascadeType.ALL, orphanRemoval = true)
