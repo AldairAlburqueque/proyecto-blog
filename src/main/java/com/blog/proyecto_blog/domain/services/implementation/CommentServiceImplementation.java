@@ -25,8 +25,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
-import java.util.List;
-import java.util.stream.Collectors;
 import com.blog.proyecto_blog.domain.exceptions.InvalidSortPropertyException;
 
 import java.util.Set;
@@ -129,14 +127,6 @@ public class CommentServiceImplementation implements ICommentService {
         }
 
         commentRepository.delete(comment);
-    }
-
-    @Override
-    public List<CommentSimpleResponse> getAllCommentsService() {
-        return commentRepository.findAll()
-                .stream()
-                .map(commentMapper::toResponse)
-                .collect(Collectors.toList());
     }
 
     @Override

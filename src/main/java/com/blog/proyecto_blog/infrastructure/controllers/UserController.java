@@ -7,7 +7,6 @@ import com.blog.proyecto_blog.application.usescases.interfaces.IUserInterface;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,7 +18,6 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 @RequiredArgsConstructor
 public class UserController {
     private final IUserInterface userInterface;
-    private final PasswordEncoder passwordEncoder;
 
     @PutMapping("/me")
     public ResponseEntity<UserResponse> updateUser(

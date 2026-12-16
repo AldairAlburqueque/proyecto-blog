@@ -5,14 +5,10 @@ import com.blog.proyecto_blog.application.usescases.dto.response.UserResponse;
 import com.blog.proyecto_blog.application.usescases.dto.response.UserSimpleResponse;
 import com.blog.proyecto_blog.infrastructure.database.entity.RolEntity;
 import com.blog.proyecto_blog.infrastructure.database.entity.UserEntity;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
-@RequiredArgsConstructor
 public class UserMapper {
-
-    private final RoleMapper roleMapper;
 
     public UserEntity toEntity(RegisterUserRequest request, RolEntity rol) {
         if (request == null) return null;

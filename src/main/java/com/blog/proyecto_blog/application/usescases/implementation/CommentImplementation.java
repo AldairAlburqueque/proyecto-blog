@@ -10,8 +10,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 @RequiredArgsConstructor
 public class CommentImplementation implements ICommentInterface {
@@ -30,11 +28,6 @@ public class CommentImplementation implements ICommentInterface {
     @Override
     public void deleteComment(Long id) {
         iCommentService.deleteCommentService(id);
-    }
-
-    @Override
-    public List<CommentSimpleResponse> getAllComments() {
-        return iCommentService.getAllCommentsService();
     }
 
     @Override
